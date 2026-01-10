@@ -1,22 +1,26 @@
+// lib/abdm/verification.ts
 import axios from "axios";
 import { ABDM } from "./config";
 import { abdmHeaders } from "./headers";
 
 /**
- * STEP 1: Request Login OTP (ABHA / Mobile Verification)
+ * STEP 1: Request Login OTP
+ * (ABHA Number / Mobile / Aadhaar)
  */
 export async function requestLoginOtp(
   accessToken: string,
   input: {
-    loginId: string; // encrypted ABHA OR mobile number
-    loginHint: "abha-number" | "mobile";
+    loginId: string; // encrypted value
+    loginHint: "abha-number" | "mobile" | "aadhaar";
     otpSystem: "aadhaar" | "abdm";
   }
 ) {
   const payload = {
     scope: [
       "abha-login",
-      input.otpSystem === "aadhaar" ? "aadhaar-verify" : "mobile-verify"
+      input.otpSystem === "aadhaar"
+        ? "aadhaar-verify"
+        : "mobile-verify"
     ],
     loginHint: input.loginHint,
     loginId: input.loginId,
@@ -46,7 +50,9 @@ export async function verifyLoginOtp(
   const payload = {
     scope: [
       "abha-login",
-      input.otpSystem === "aadhaar" ? "aadhaar-verify" : "mobile-verify"
+      input.otpSystem === "aadhaar"
+        ? "aadhaar-verify"
+        : "mobile-verify"
     ],
     authData: {
       authMethods: ["otp"],

@@ -1,6 +1,6 @@
 // app/api/abha/certificate/route.ts
 import { NextResponse } from "next/server";
-import { getPublicCertificate } from "@/lib/abdm/profile";
+import { getPublicCertificate } from "@/lib/abdm/certificate";
 
 export async function GET(req: Request) {
   try {

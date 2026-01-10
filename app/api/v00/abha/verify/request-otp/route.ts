@@ -1,3 +1,4 @@
+// app/api/v00/abha/verify/request-otp/route.ts
 import { NextResponse } from "next/server";
 import { AxiosError } from "axios";
 import { requestLoginOtp } from "@/lib/abdm/verification";
@@ -28,11 +29,11 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!["abha-number", "mobile"].includes(loginHint)) {
+    if (!["abha-number", "mobile", "aadhaar"].includes(loginHint)) {
       return NextResponse.json(
         {
           error: "INVALID_LOGIN_HINT",
-          message: "loginHint must be 'abha-number' or 'mobile'"
+          message: "loginHint must be 'abha-number', 'mobile' or 'aadhaar'"
         },
         { status: 400 }
       );
